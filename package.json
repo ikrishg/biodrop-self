@@ -2,6 +2,16 @@
   "name": "biodrop-self",
   "type": "module",
   "version": "1.0.0",
+  "description": "Self-hosted page built on the BioDrop profile API. BioDrop is shut down, so it no longer builds.",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ikrishg/biodrop-self.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ikrishg/biodrop-self/issues"
+  },
+  "homepage": "https://github.com/ikrishg/biodrop-self#readme",
   "private": true,
   "scripts": {
     "dev": "astro dev",
