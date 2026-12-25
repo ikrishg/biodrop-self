@@ -1,50 +1,40 @@
-> This repository has been archived in favor of BioDrop's new layouts feature. Refer to [EddieHubCommunity/BioDrop#7310](https://github.com/EddieHubCommunity/BioDrop/issues/7310)
-
 <div align="center">
-  <img src="https://github.com/ikrishg/biodrop-self/raw/main/assets/biodrop.png" height="100px" />
+  <img src="https://github.com/ikrishg/biodrop-self/raw/main/assets/biodrop.png" height="100px" alt="BioDrop logo" />
   <br />
   <h1>BioDrop-Self</h1>
-  <p>Build your own UI Shell on top of BioDrop!</p>
+  <p>A self-hosted profile page built on top of the BioDrop API.</p>
 </div>
 
-## 📸 Screenshots
+> **Status: archived, does not build.** BioDrop (an EddieHub project) was replaced by a layouts feature and then shut down; its upstream repository is archived, see [EddieHubCommunity/BioDrop#7310](https://github.com/EddieHubCommunity/BioDrop/issues/7310). The profile API this site read from (`https://biodrop.io/api/profiles/<username>`) now answers with an HTML 404 page, so `astro build` stops with an error. Nothing here is maintained.
+
+## What it was
+
+A one-page [Astro](https://astro.build) site. At build time it fetched your public BioDrop profile (name, bio, links) and rendered it with TailwindCSS, so you could keep your BioDrop data and host your own design of it on Vercel.
 
 | Desktop | Mobile |
 | --- | --- |
-| ![Screenshot of the application, the page includes a example of my (Krish Gupta)'s profile'](https://github.com/ikrishg/biodrop-self/raw/main/assets/screenshots/desktop.png) |   ![Screenshot of BioDrop Self On A Mobile Device To Showcase That It's Responsive](https://github.com/ikrishg/biodrop-self/raw/main/assets/screenshots/mobile.png)  |
+| ![Desktop screenshot of the page, showing the author's own profile](https://github.com/ikrishg/biodrop-self/raw/main/assets/screenshots/desktop.png) | ![Mobile screenshot of the same page](https://github.com/ikrishg/biodrop-self/raw/main/assets/screenshots/mobile.png) |
 
-## 🌟 Features
+## What it depended on that is gone
 
-- [x] Completely Responsive and Mobile Friendly
-- [x] Deploy your own version of BioDrop Self in seconds
-- [x] Truly Customizable with TailwindCSS
+- The BioDrop profile API (`biodrop.io/api/profiles/...`). There is no replacement, so the site has no data source.
+- The Vercel deploy button and the `biodrop-self.xkrish.co` demo from the old README are removed because the demo is offline.
 
-You can change anything about it, as it's completely open source!
+## If you want to reuse the design
 
-## 🚀 Deploy
-
-You can deploy your own version of BioDrop Self in seconds, with the help of [Vercel](https://vercel.com).
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fikrishg%2Fbiodrop-self&env=BIODROP_USERNAME&project-name=biodrop&repository-name=biodrop-self&demo-title=BioDrop%20Self%20%E2%80%95%20Design%20your%20own%20Biodrop&demo-description=Self-host%20LinkFree's%20UI%20but%20still%20be%20on%20the%20community%20network&demo-url=https%3A%2F%2Fbiodrop-self.xkrish.co&demo-image=https%3A%2F%2Fgithub.com%2Fikrishg%2Fbiodrop-self%2Fraw%2Fmain%2Fassets%2Fscreenshots%2Fdesktop.png)
-
-## 🚀 Getting Started
-
-### 📝 Environment Variables
-
-`BIODROP_USERNAME` - Your BioDrop Username
-
-### 💻 Local Development
+The layout lives in `src/pages/index.astro` and `src/components/Link.astro`. The expected profile shape is in `src/types/user.ts`. Replace the `fetch` in `index.astro` with your own data (a JSON file, for example) and it will build.
 
 ```bash
-# Install dependencies
-$ yarn install --frozen-lockfile
-# Start the development server
-$ yarn dev
+yarn install --frozen-lockfile
+cp .env.example .env     # BIODROP_USERNAME only matters while the API exists
+yarn dev
 ```
 
-## 🛠️ Built With
+## Notes
 
-- [Astro](https://astro.build) - The static site generator used
-- [TailwindCSS](https://tailwindcss.com) - The CSS framework used
-- [Vercel](https://vercel.com) - The hosting platform used
-- [BioDrop](https://biodrop.io) - The API used
+- `yarn lint` runs `astro check`, which needs `@astrojs/check` and `typescript`. They are not in `package.json`, so the CI workflow installs them on the fly.
+- Built with Astro 4, TailwindCSS 3 and the Vercel adapter; dependency versions are from late 2024.
+
+## License
+
+GPL-3.0-only. See [LICENSE](LICENSE).
