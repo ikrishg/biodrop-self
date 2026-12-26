@@ -26,7 +26,7 @@ The layout lives in `src/pages/index.astro` and `src/components/Link.astro`. The
 
 ```bash
 yarn install --frozen-lockfile
-cp .env.example .env     # BIODROP_USERNAME only matters while the API exists
+cp .env.example .env     # set BIODROP_USERNAME to your GitHub username; the favicon uses that avatar
 yarn dev
 ```
 

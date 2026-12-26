@@ -8,9 +8,7 @@ const { name, url } = Astro.props;
 
 <a
   class="flex font-sans justify-between items-center rounded-md bg-slate-800 hover:bg-slate-700 py-2 px-4 text-gray-300 hover:text-gray-200 transition-colors duration-300"
-  href={`https://biodrop.io/api/users/${
-      import.meta.env.BIODROP_USERNAME
-    }/links/${encodeURIComponent(url)}`}
+  href={url}
   target="_blank"
   rel="noopener noreferrer"
 >
