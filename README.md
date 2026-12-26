@@ -1,10 +1,10 @@
-> This repository has been archived in favor of BioDrop's new layouts feature. Refer to [EddieHubCommunity/BioDrop#7310](https://github.com/EddieHubCommunity/BioDrop/issues/7310)
+> **Status: archived, does not build.** BioDrop (an EddieHub project) was replaced by a layouts feature and then shut down; its upstream repository is archived, see [EddieHubCommunity/BioDrop#7310](https://github.com/EddieHubCommunity/BioDrop/issues/7310). The profile API this site read from (`https://biodrop.io/api/profiles/<username>`) now answers with an HTML 404 page, so `astro build` stops with an error. Nothing here is maintained.
 
 <div align="center">
-  <img src="https://github.com/ikrishg/biodrop-self/raw/main/assets/biodrop.png" height="100px" />
+  <img src="https://github.com/ikrishg/biodrop-self/raw/main/assets/biodrop.png" height="100px" alt="BioDrop logo" />
   <br />
   <h1>BioDrop-Self</h1>
-  <p>Build your own UI Shell on top of BioDrop!</p>
+  <p>A self-hosted profile page built on top of the BioDrop API.</p>
 </div>
 
 ## 📸 Screenshots
@@ -48,3 +48,7 @@ $ yarn dev
 - [TailwindCSS](https://tailwindcss.com) - The CSS framework used
 - [Vercel](https://vercel.com) - The hosting platform used
 - [BioDrop](https://biodrop.io) - The API used
+
+## 📝 License
+
+GPL-3.0-only. See [LICENSE](LICENSE).
